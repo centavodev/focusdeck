@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FocusDeck — Pomodoro task deck</title><meta name="description" content="Local-first Pomodoro timer, task queue, session stats and calendar export. Works offline, no account.">
+<meta name="theme-color" content="#0f172a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header><div class="brand"><span class="logo">◉</span><div><h1>FocusDeck</h1><p>Plan the queue. Run the timer. Keep the streak.</p></div></div>
+<div class="head-actions"><button id="notifyBtn" class="ghost">🔔 Notifications</button><button id="exportIcs" class="ghost">📅 Export .ics</button><button id="helpBtn" class="ghost" title="Keyboard shortcuts (?)">?</button></div></header>
+<main>
+<section class="card timer-card">
+<div class="modes" role="tablist"><button data-mode="focus" class="mode active">Focus <kbd>1</kbd></button><button data-mode="short" class="mode">Short break <kbd>2</kbd></button><button data-mode="long" class="mode">Long break <kbd>3</kbd></button><button data-mode="custom" class="mode">Custom</button></div>
+<div class="ring-wrap"><svg viewBox="0 0 240 240" class="ring"><circle cx="120" cy="120" r="104" class="track"/><circle cx="120" cy="120" r="104" class="prog" id="prog"/></svg>
+<div class="clock"><div id="time">25:00</div><div id="modeLabel">Ready to focus</div><div id="activeTaskLabel">No task selected</div></div></div>
+<div class="controls"><button id="startBtn" class="primary">▶ Start <kbd>Space</kbd></button><button id="resetBtn">↺ Reset <kbd>R</kbd></button><button id="skipBtn">⏭ Skip <kbd>S</kbd></button></div>
+<div class="settings">
+<label>Focus <input id="setFocus" type="number" min="1" max="180" value="25"> min</label>
+<label>Short <input id="setShort" type="number" min="1" max="60" value="5"> min</label>
+<label>Long <input id="setLong" type="number" min="1" max="90" value="15"> min</label>
+<label>Custom <input id="setCustom" type="number" min="1" max="480" value="50"> min</label>
+<label class="check"><input id="autoNext" type="checkbox" checked> Auto-start next</label>
+<label class="check"><input id="soundOn" type="checkbox" checked> Sound</label>
+</div><p class="hint" id="cycleHint">Cycle 0 · long break after 4 focus sessions</p></section>
+
+<section class="card"><div class="card-head"><h2>Task queue</h2><span id="queueSummary" class="muted"></span></div>
+<form id="taskForm"><input id="taskTitle" placeholder="What will you focus on? (N)" autocomplete="off" required>
+<select id="taskPriority" title="Priority"><option value="high">🔴 High</option><option value="medium" selected>🟡 Medium</option><option value="low">🟢 Low</option></select>
+<label class="est">Est. <input id="taskEstimate" type="number" min="1" max="20" value="1"> 🍅</label>
+<button class="primary" type="submit">Add</button></form>
+<ul id="taskList"></ul><p class="hint">Click a task to make it active. ↑ ↓ reorder. Estimates are in focus sessions.</p></section>
+
+<section class="card"><h2>Stats</h2><div class="stats">
+<div><b id="stToday">0m</b><span>today</span></div><div><b id="stWeek">0m</b><span>last 7 days</span></div>
+<div><b id="stTotal">0m</b><span>all time</span></div><div><b id="stStreak">0</b><span>day streak</span></div></div>
+<div id="chart" class="chart" aria-label="Focus minutes, last 7 days"></div>
+<div class="card-head"><h3>Session history</h3><button id="clearHistory" class="ghost small">Clear</button></div>
+<ul id="history" class="history"></ul></section>
+</main>
+<footer>Local-first: everything stays in your browser (localStorage), works offline as a PWA. No account, no tracking.
+<span class="foot-actions"><button id="exportJson" class="ghost small">Export JSON</button><label class="ghost small file-label">Import JSON<input id="importJson" type="file" accept="application/json" hidden></label></span></footer>
+<dialog id="help"><h2>Keyboard shortcuts</h2><ul class="keys">
+<li><kbd>Space</kbd> Start / pause</li><li><kbd>R</kbd> Reset timer</li><li><kbd>S</kbd> Skip to next</li>
+<li><kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> Focus / short / long break</li><li><kbd>N</kbd> New task</li><li><kbd>?</kbd> This help</li></ul>
+<form method="dialog"><button class="primary">Close</button></form></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script></body></html>

@@ -1,0 +1,1 @@
+{"name":"focusdeck","version":"0.1.0","private":true,"type":"module","license":"MIT","description":"Local-first Pomodoro timer, task queue and session stats PWA","scripts":{"test":"node --test tests/focusdeck.test.mjs","serve":"python3 -m http.server 8080 --directory app"}}
